@@ -64,23 +64,50 @@ class HomeScreen extends StatelessWidget {
 
                 // PRODUCTS GRID
                 Expanded(
-                  child: GridView.builder(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 300,
-                      mainAxisSpacing: 16,
-                      crossAxisSpacing: 16,
-                      childAspectRatio: 0.55,
-                    ),
-                    itemCount: dummyProducts.length,
-                    itemBuilder: (context, index) {
-                      return ProductCard(
-                        product: dummyProducts[index],
-                      );
-                    },
-                  ),
-                ),
+  child: LayoutBuilder(
+    builder: (context, constraints) {
+      final width = constraints.maxWidth;
+
+      int crossAxisCount;
+      double aspectRatio;
+
+      if (width < 500) {
+        // 📱 Small phones → 1 per row
+        crossAxisCount = 1;
+        aspectRatio = 1.1;
+      } else if (width < 800) {
+        // 📱 Large phones / small tablets
+        crossAxisCount = 2;
+        aspectRatio = 0.7;
+      } else if (width < 1100) {
+        // 🖥 Tablets
+        crossAxisCount = 3;
+        aspectRatio = 0.65;
+      } else {
+        // 🖥 Large screens
+        crossAxisCount = 4;
+        aspectRatio = 0.6;
+      }
+
+      return GridView.builder(
+        padding: const EdgeInsets.only(bottom: 24),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: aspectRatio,
+        ),
+        itemCount: dummyProducts.length,
+        itemBuilder: (context, index) {
+          return ProductCard(
+            product: dummyProducts[index],
+          );
+        },
+      );
+    },
+  ),
+),
+
               ],
             ),
           ),
