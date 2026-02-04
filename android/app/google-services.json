@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "431420674248",
+    "project_id": "iomfreshdays",
+    "storage_bucket": "iomfreshdays.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:431420674248:android:ded75ab9b463efd33695fd",
+        "android_client_info": {
+          "package_name": "com.IOM.FreshDays"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA68kwK8GLud-1Ssf0AA2XYAM0cs3mkHXc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
